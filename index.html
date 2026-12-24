@@ -10,11 +10,11 @@
 body{background:#f4fbf6;color:#123524}
 header{position:sticky;top:0;background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06);z-index:10}
 .logo{font-size:26px;font-weight:900;letter-spacing:3px;color:#00a651;cursor:pointer;user-select:none}
-nav a{color:#123524;text-decoration:none;margin-left:10px;font-size:14px;font-weight:700}
-.lang{background:#e2f7e9;border:0;border-radius:99px;padding:8px 12px;font-weight:900;color:#00873f;cursor:pointer}
+nav{display:flex;align-items:center;gap:10px}
+nav a{color:#123524;text-decoration:none;font-size:14px;font-weight:700}
+.lang{width:auto;margin:0;background:#e2f7e9;border:0;border-radius:99px;padding:8px 12px;font-size:14px;font-weight:900;color:#00873f;cursor:pointer}
 .hero{padding:44px 20px 34px;text-align:center;background:linear-gradient(180deg,#e2f7e9,#f4fbf6)}
 .hero h1{font-size:38px;line-height:1.15}
-.hero h1 span{color:#00a651}
 .hero p{color:#4b6b58;margin:14px auto;max-width:420px;line-height:1.55}
 .phone{max-width:300px;margin:24px auto;background:#fff;border-radius:34px;padding:24px;box-shadow:0 18px 40px rgba(0,120,60,.18);border:6px solid #123524}
 .phone .qrbox{font-size:74px}
@@ -58,7 +58,7 @@ footer a{color:#cdeed9}
 </header>
 <div id="main">
 <div class="hero">
-<h1><span class="t" data-ru="Оставь алкыш" data-kg="Алкыш калтыр">Оставь алкыш</span><br><span class="t" data-ru="работнику по QR" data-kg="кызматкерге QR менен">работнику по QR</span></h1>
+<h1><span class="t" data-ru="Оставь алкыш" data-kg="Алкыш калтыр">Оставь алкыш</span><br><span style="color:#00a651" class="t" data-ru="работнику по QR" data-kg="кызматкерге QR менен">работнику по QR</span></h1>
 <p class="t" data-ru="Чаевые официантам, курьерам, мастерам и всем, кто хорошо сделал свою работу. Без наличных, прямо на телефон." data-kg="Официанттарга, курьерлерге, усталарга жана ишин жакшы жасагандардын баарына чайпул. Накталай акчасыз, түз телефонго.">Чаевые официантам, курьерам, мастерам и всем, кто хорошо сделал свою работу. Без наличных, прямо на телефон.</p>
 <div class="phone"><div class="qrbox">▦</div><b class="t" data-ru="Спасибо за работу!" data-kg="Ишиңизге рахмат!">Спасибо за работу!</b>
 <div class="chips"><span>50</span><span>100</span><span>200</span><span>500</span></div></div>
@@ -86,10 +86,6 @@ footer a{color:#cdeed9}
 <div class="faq"><b>Какая комиссия?</b><p>6% с суммы чаевых. Например, клиент дал 100 сом, работник получает 94.</p></div>
 <div class="faq"><b>Клиенту нужно приложение?</b><p>Нет. Он открывает ссылку и платит через свой банк.</p></div>
 </section>
-<section id="support"><h2 class="t" data-ru="Поддержка" data-kg="Колдоо">Поддержка</h2><div class="card">
-<p style="line-height:1.6">Вопросы по регистрации, выплатам и работе сервиса: WhatsApp +996 506 68 38 08. Отвечаем каждый день с 9:00 до 21:00.</p>
-<a class="btn" href="https://wa.me/996506683808?text=Здравствуйте!%20Вопрос%20по%20ALKYSH">Написать в WhatsApp</a>
-</div></section>
 <section>
 <details id="offer"><summary>Публичная оферта</summary><p style="margin-top:10px">Сервис ALKYSH предоставляет работникам персональную ссылку и QR-код для приёма чаевых от клиентов. Комиссия сервиса составляет 6% от суммы чаевых. Работник обязуется указывать достоверные данные и свой банковский QR. Сервис вправе удалить аккаунт при нарушении правил. Используя сайт, пользователь принимает условия настоящей оферты.</p></details>
 <details id="privacy"><summary>Политика конфиденциальности</summary><p style="margin-top:10px">Мы собираем имя, номер телефона, фото и изображение банковского QR работника только для работы сервиса и выплат. Данные не продаются третьим лицам. Для удаления данных напишите в поддержку в WhatsApp +996 506 68 38 08.</p></details>
@@ -140,7 +136,7 @@ footer a{color:#cdeed9}
 <footer><div class="logo">ALKYSH</div>
 <p>Чаевые работникам по QR, Кыргызстан<br>
 Поддержка: WhatsApp <a href="https://wa.me/996506683808">+996 506 68 38 08</a><br>
-<a href="#offer">Оферта</a> · <a href="#privacy">Конфиденциальность</a> · <a href="#support">Поддержка</a></p></footer>
+<a href="#offer">Оферта</a> · <a href="#privacy">Конфиденциальность</a></p></footer>
 <script>
 const db = supabase.createClient(
 "https://dxgdrmssemvmmiidbhlm.supabase.co",
