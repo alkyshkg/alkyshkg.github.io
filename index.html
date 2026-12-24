@@ -5,24 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ALKYSH.KG</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#041f16;color:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#041f16;color:#fff}
 header{padding:18px;text-align:center;font-size:28px;font-weight:900;color:#e8c766}
 .hero{padding:50px 20px;text-align:center;background:radial-gradient(circle at top,#14532d,#041f16)}
-.hero h1{font-size:42px;margin:10px 0}.hero p{color:#d6e8dc;font-size:18px}
-.btn{display:block;width:100%;padding:17px;border:0;border-radius:15px;background:#c9a227;color:#041f16;font-size:18px;font-weight:900;cursor:pointer}
-section{padding:35px 18px}.card{max-width:430px;margin:auto;background:#0b3d2a;border:1px solid #c9a227;border-radius:22px;padding:24px}
-h2{text-align:center;margin-top:0}label{display:block;margin:16px 0 7px;color:#e8c766;font-weight:700}
+.hero h1{font-size:42px;margin:10px 0}
+.hero p{color:#d6e8dc;font-size:18px}
+section{padding:35px 18px}
+.card,.steps{max-width:430px;margin:auto}
+.card{background:#0b3d2a;border:1px solid #c9a227;border-radius:22px;padding:24px}
+.step{background:#0b3d2a;border-radius:16px;padding:18px;margin:12px 0}
+h2{text-align:center;margin-top:0}
+label{display:block;margin:16px 0 7px;color:#e8c766;font-weight:700}
 input,select{width:100%;padding:15px;border-radius:13px;border:1px solid #2f6b4f;background:#06281c;color:#fff;font-size:16px}
+.btn{display:block;width:100%;padding:17px;border:0;border-radius:15px;background:#c9a227;color:#041f16;font-size:18px;font-weight:900}
 #photoPreview{width:110px;height:110px;object-fit:cover;border-radius:50%;display:none;margin:14px auto;border:3px solid #c9a227}
-#result{display:none;text-align:center;margin-top:20px}#qr{width:220px;background:#fff;padding:10px;border-radius:16px}
-#link{word-break:break-all;color:#e8c766}
+#result{display:none;text-align:center;margin-top:20px}
+#qr{width:220px;background:#fff;padding:10px;border-radius:16px}
+#workerLink{word-break:break-all;color:#e8c766}
 .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2f6b4f;font-size:17px}
 .total{font-size:22px;font-weight:900;color:#e8c766}
-footer{padding:35px;text-align:center;color:#b9d2c2}footer b{color:#e8c766;font-size:24px}
-.steps{max-width:430px;margin:auto}.step{background:#0b3d2a;border-radius:16px;padding:18px;margin:12px 0}
+.small{color:#d6e8dc;line-height:1.5;font-size:15px}
+footer{padding:35px 18px;text-align:center;color:#b9d2c2;border-top:1px solid #2f6b4f}
+footer b{color:#e8c766;font-size:24px}
+footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 </style>
 </head>
 <body>
+
 <header>ALKYSH.KG</header>
 
 <div class="hero">
@@ -44,34 +54,38 @@ footer{padding:35px;text-align:center;color:#b9d2c2}footer b{color:#e8c766;font-
 <h2>Регистрация работника</h2>
 
 <label>Имя</label>
-<input id="name" placeholder="Например, Айбек">
+<input id="workerName" placeholder="Например, Айбек">
 
 <label>Телефон</label>
-<input id="phone" placeholder="+996 ...">
+<input id="workerPhone" placeholder="+996 ...">
 
 <label>Где работаете</label>
-<input id="work" placeholder="Кафе, ресторан, салон">
+<input id="workerPlace" placeholder="Кафе, ресторан, салон">
 
 <label>Фото работника</label>
-<input id="photo" type="file" accept="image/*">
-<img id="photoPreview">
+<input id="workerPhoto" type="file" accept="image/*">
+<img id="photoPreview" alt="Фото работника">
 
 <label>Банк для вывода</label>
-<select id="bank">
-<option>MBank</option><option>Optima Bank</option><option>Demir Bank</option>
-<option>Bakai Bank</option><option>Kompanion Bank</option><option>Айыл Банк</option>
+<select id="workerBank">
+<option>MBank</option>
+<option>Optima Bank</option>
+<option>Demir Bank</option>
+<option>Bakai Bank</option>
+<option>Kompanion Bank</option>
+<option>Айыл Банк</option>
 </select>
 
 <label>Фото QR вашего банка</label>
-<input id="bankQr" type="file" accept="image/*">
+<input id="bankQrPhoto" type="file" accept="image/*">
 
 <br><br>
-<button class="btn" onclick="makeLink()">Получить мой QR-код</button>
+<button class="btn" type="button" onclick="makeQr()">Получить мой QR-код</button>
 
 <div id="result">
 <p>Ваша ссылка:</p>
-<p id="link"></p>
-<img id="qr">
+<p id="workerLink"></p>
+<img id="qr" alt="QR-код">
 <p>Сохраните этот QR и покажите клиенту</p>
 </div>
 </div>
@@ -80,31 +94,62 @@ footer{padding:35px;text-align:center;color:#b9d2c2}footer b{color:#e8c766;font-
 <section>
 <div class="card">
 <h2>Мой баланс</h2>
-<div class="row"><span>Чаевые</span><b id="tips">0 сом</b></div>
-<div class="row"><span>Комиссия 6%</span><b id="fee">0 сом</b></div>
-<div class="row total"><span>К выводу</span><b id="total">0 сом</b></div>
+<div class="row"><span>Чаевые</span><b>0 сом</b></div>
+<div class="row"><span>Комиссия 6%</span><b>0 сом</b></div>
+<div class="row total"><span>К выводу</span><b>0 сом</b></div>
 <br>
-<button class="btn" onclick="alert('Вывод заработает после подключения Freedom Pay')">Вывести деньги</button>
+<button class="btn" type="button" onclick="alert('Вывод заработает после подключения Freedom Pay')">Вывести деньги</button>
 </div>
 </section>
 
-<footer><b>ALKYSH.KG</b><p>Чаевые легко и быстро</p></footer>
+<section id="support">
+<div class="card">
+<h2>Поддержка</h2>
+<p class="small">Если что-то не работает, напишите нам в WhatsApp или Telegram. Мы поможем с регистрацией, QR-кодом и выводом денег.</p>
+</div>
+</section>
+
+<section id="oferta">
+<div class="card">
+<h2>Оферта</h2>
+<p class="small">ALKYSH.KG помогает работнику получать чаевые по QR-коду. Комиссия сервиса составляет 6% от суммы чаевых. Остальные деньги работник выводит на свой банк.</p>
+</div>
+</section>
+
+<footer>
+<b>ALKYSH.KG</b>
+<p>
+<a href="#support">Поддержка</a>
+<a href="#oferta">Оферта</a>
+</p>
+<p>Чаевые легко и быстро</p>
+</footer>
 
 <script>
-photo.onchange=e=>{
-let f=e.target.files[0];if(!f)return;
-photoPreview.src=URL.createObjectURL(f);
-photoPreview.style.display='block';
-};
-function makeLink(){
-if(!name.value||!phone.value){alert('Заполните имя и телефон');return;}
-let id=phone.value.replace(/\D/g,'');
-let url=location.origin+location.pathname+'?worker='+id;
-link.textContent=url;
-qr.src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url);
+document.getElementById('workerPhoto').addEventListener('change',function(e){
+var file=e.target.files[0];
+if(!file)return;
+var img=document.getElementById('photoPreview');
+img.src=URL.createObjectURL(file);
+img.style.display='block';
+});
+
+function makeQr(){
+var name=document.getElementById('workerName').value.trim();
+var phone=document.getElementById('workerPhone').value.trim();
+if(!name||!phone){
+alert('Заполните имя и телефон');
+return;
+}
+var id=phone.replace(/\D/g,'');
+var url=location.origin+location.pathname+'?worker='+id;
+document.getElementById('workerLink').textContent=url;
+document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url);
+var result=document.getElementById('result');
 result.style.display='block';
 result.scrollIntoView({behavior:'smooth'});
 }
 </script>
+
 </body>
 </html>
