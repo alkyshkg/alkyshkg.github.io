@@ -3,24 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>ALKYSH.KG</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at top,#14532d 0,#06281c 35%,#02150e 100%)}
-header{padding:20px;text-align:center;font-size:34px;font-weight:900;letter-spacing:2px;color:#e8c766;text-shadow:0 0 18px rgba(232,199,102,.45)}
-.hero{padding:65px 20px;text-align:center}
-.hero h1{font-size:48px;line-height:1.05;margin:10px 0}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;background:rgba(4,31,22,.96);border-bottom:1px solid rgba(232,199,102,.5)}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px;color:#e8c766}
+nav{display:flex;align-items:center;gap:14px}
+nav a{color:#e8c766;text-decoration:none;font-size:15px;font-weight:700}
+.kg{background:#c9a227;color:#041f16!important;padding:8px 14px;border-radius:30px}
+.hero{padding:55px 20px;text-align:center}
+.hero h1{font-size:46px;line-height:1.05;margin:10px 0}
 .hero p{color:#d6e8dc;font-size:20px}
-section{padding:35px 18px}
+section{padding:35px 18px;scroll-margin-top:80px}
 .card,.steps{max-width:430px;margin:auto}
 .card{background:linear-gradient(160deg,#0e4a32,#06281c);border:1px solid rgba(232,199,102,.65);border-radius:22px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .step{background:linear-gradient(160deg,#0e4a32,#06281c);border:1px solid rgba(232,199,102,.45);border-radius:16px;padding:18px;margin:12px 0;font-size:18px}
 h2{text-align:center;margin-top:0}
 label{display:block;margin:16px 0 7px;color:#e8c766;font-weight:700}
-input,select{width:100%;padding:15px;border-radius:13px;border:1px solid #2f6b4f;background:rgba(2,21,14,.75);color:#fff;font-size:16px}
-input[type=file]{color:#e8c766}
-.btn{display:block;width:100%;padding:17px;border:0;border-radius:15px;background:linear-gradient(180deg,#f0d47a,#c9a227);color:#041f16;font-size:18px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 10px 24px rgba(201,162,39,.35)}
+input,select{width:100%;padding:15px;border-radius:13px;border:1px solid #2f6b4f;background:#fff;color:#111;font-size:16px}
+input[type=file]{background:rgba(2,21,14,.75);color:#e8c766}
+.btn{display:block;width:100%;padding:17px;border:0;border-radius:15px;background:linear-gradient(180deg,#f0d47a,#c9a227);color:#041f16;font-size:18px;font-weight:900;text-align:center;text-decoration:none}
 .whatsapp{background:#25d366;color:#fff}
+.float-wa{position:fixed;right:16px;bottom:86px;z-index:20;background:#25d366;color:#fff;text-decoration:none;font-weight:900;padding:14px 20px;border-radius:40px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
 #photoPreview{width:110px;height:110px;object-fit:cover;border-radius:50%;display:none;margin:14px auto;border:3px solid #c9a227}
 #result{display:none;text-align:center;margin-top:20px}
 #qr{width:220px;background:#fff;padding:10px;border-radius:16px}
@@ -28,21 +34,29 @@ input[type=file]{color:#e8c766}
 .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2f6b4f;font-size:17px}
 .total{font-size:22px;font-weight:900;color:#e8c766}
 .small{color:#d6e8dc;line-height:1.6;font-size:15px}
-footer{padding:35px 18px;text-align:center;color:#b9d2c2;border-top:1px solid #2f6b4f;background:rgba(2,21,14,.65)}
+.small a{color:#e8c766;text-decoration:none}
+footer{padding:35px 18px 110px;text-align:center;color:#b9d2c2;border-top:1px solid #2f6b4f;background:rgba(2,21,14,.65)}
 footer b{color:#e8c766;font-size:24px}
 footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 </style>
 </head>
 <body>
 
-<header>ALKYSH.KG</header>
+<header>
+<div class="logo">ALKYSH</div>
+<nav>
+<a href="#how">Как работает</a>
+<a href="#register">Регистрация</a>
+<a class="kg" href="#register">KG</a>
+</nav>
+</header>
 
 <div class="hero">
 <h1>Чаевые по QR-коду</h1>
 <p>Клиент сканирует QR и платит чаевые работнику за 10 секунд</p>
 </div>
 
-<section>
+<section id="how">
 <h2>Как это работает</h2>
 <div class="steps">
 <div class="step"><b>1.</b> Работник регистрируется и получает свой QR</div>
@@ -51,7 +65,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 </div>
 </section>
 
-<section>
+<section id="register">
 <div class="card">
 <h2>Регистрация работника</h2>
 <label>Имя</label>
@@ -109,7 +123,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 <p class="small"><b>3. Комиссия.</b> Комиссия сервиса ALKYSH.KG составляет 6% от суммы чаевых. Остальная сумма принадлежит работнику.</p>
 <p class="small"><b>4. Вывод денег.</b> Работник выводит деньги со своего баланса на указанный им банк. Работник сам отвечает за правильность телефона и банковских реквизитов.</p>
 <p class="small"><b>5. Ответственность.</b> Сервис не отвечает за ошибки, если работник указал неверный номер телефона или неверные данные банка.</p>
-<p class="small"><b>6. Поддержка.</b> По всем вопросам работник может написать в поддержку ALKYSH.KG в WhatsApp: +996 506 683 808.</p>
+<p class="small"><b>6. Поддержка.</b> По всем вопросам работник может написать в поддержку ALKYSH.KG в WhatsApp: <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a>.</p>
 </div>
 </section>
 
@@ -118,6 +132,8 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 <p><a href="#support">Поддержка</a><a href="#oferta">Оферта</a></p>
 <p>Чаевые легко и быстро</p>
 </footer>
+
+<a class="float-wa" href="https://wa.me/996506683808?text=Здравствуйте!%20Нужна%20помощь%20по%20ALKYSH.KG" target="_blank">WhatsApp</a>
 
 <script>
 document.getElementById('workerPhoto').addEventListener('change',function(e){
