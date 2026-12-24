@@ -10,7 +10,8 @@
 body{background:#f4fbf6;color:#123524}
 header{position:sticky;top:0;background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06);z-index:10}
 .logo{font-size:26px;font-weight:900;letter-spacing:3px;color:#00a651;cursor:pointer;user-select:none}
-nav a{color:#123524;text-decoration:none;margin-left:12px;font-size:14px;font-weight:700}
+nav a{color:#123524;text-decoration:none;margin-left:10px;font-size:14px;font-weight:700}
+.lang{background:#e2f7e9;border:0;border-radius:99px;padding:8px 12px;font-weight:900;color:#00873f;cursor:pointer}
 .hero{padding:44px 20px 34px;text-align:center;background:linear-gradient(180deg,#e2f7e9,#f4fbf6)}
 .hero h1{font-size:38px;line-height:1.15}
 .hero h1 span{color:#00a651}
@@ -33,59 +34,66 @@ button.red{background:#fdecec;color:#c0392b;padding:10px;font-size:14px}
 .amounts button{background:#eef7f1;color:#123524;border:1px solid #cfe5d6}
 .amounts button.sel{background:#00a651;color:#fff}
 img.qr{width:100%;max-width:320px;display:block;margin:16px auto;border-radius:16px;background:#fff}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:4px solid #e2f7e9}
 .row{border-top:1px solid #e3efe7;padding:14px 0}
 .small{color:#7a9484;font-size:13px;word-break:break-all}
 .big{font-size:38px;font-weight:900;color:#00a651;text-align:center}
 .hidden{display:none}
-.faq,.doc{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;line-height:1.55;color:#33513f}
+.faq{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;line-height:1.55;color:#33513f}
 .faq b{display:block;margin-bottom:6px;color:#123524}
+details{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;line-height:1.55;color:#33513f}
+summary{font-weight:800;color:#123524;cursor:pointer}
 .wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;padding:15px 20px;border-radius:99px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:20}
 footer{background:#0c3b24;color:#cdeed9;text-align:center;padding:30px 18px;margin-top:26px;line-height:1.7}
 footer .logo{color:#fff}
 footer a{color:#cdeed9}
+#printcard{text-align:center;border:3px solid #00a651;border-radius:24px;padding:24px;margin-top:16px;background:#fff}
+@media print{body *{visibility:hidden}#printcard,#printcard *{visibility:visible}#printcard{position:absolute;top:20px;left:20px;right:20px}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo" id="logo">ALKYSH</div>
-<nav><a href="#how">Как работает</a><a href="#reg">Регистрация</a><a href="#support">Поддержка</a></nav>
+<nav><a href="#how" class="t" data-ru="Как работает" data-kg="Кантип иштейт">Как работает</a><a href="#reg" class="t" data-ru="Регистрация" data-kg="Катталуу">Регистрация</a><button class="lang" onclick="toggleLang()" id="langbtn">KG</button></nav>
 </header>
 <div id="main">
 <div class="hero">
-<h1>Оставь <span>алкыш</span><br>работнику по QR</h1>
-<p>Чаевые официантам, курьерам, мастерам и всем, кто хорошо сделал свою работу. Без наличных, прямо на телефон.</p>
-<div class="phone"><div class="qrbox">▦</div><b>Спасибо за работу!</b>
+<h1><span class="t" data-ru="Оставь алкыш" data-kg="Алкыш калтыр">Оставь алкыш</span><br><span class="t" data-ru="работнику по QR" data-kg="кызматкерге QR менен">работнику по QR</span></h1>
+<p class="t" data-ru="Чаевые официантам, курьерам, мастерам и всем, кто хорошо сделал свою работу. Без наличных, прямо на телефон." data-kg="Официанттарга, курьерлерге, усталарга жана ишин жакшы жасагандардын баарына чайпул. Накталай акчасыз, түз телефонго.">Чаевые официантам, курьерам, мастерам и всем, кто хорошо сделал свою работу. Без наличных, прямо на телефон.</p>
+<div class="phone"><div class="qrbox">▦</div><b class="t" data-ru="Спасибо за работу!" data-kg="Ишиңизге рахмат!">Спасибо за работу!</b>
 <div class="chips"><span>50</span><span>100</span><span>200</span><span>500</span></div></div>
 </div>
-<section id="how"><h2>Как это работает</h2><div class="steps">
-<div class="step"><div class="num">1</div><p><b>Работник регистрируется</b><br>И загружает свой банковский QR</p></div>
-<div class="step"><div class="num">2</div><p><b>Получает свою ссылку и QR</b><br>Показывает клиенту или печатает</p></div>
-<div class="step"><div class="num">3</div><p><b>Клиент сканирует и платит</b><br>Деньги приходят работнику, баланс виден в личном кабинете</p></div>
+<section id="how"><h2 class="t" data-ru="Как это работает" data-kg="Бул кантип иштейт">Как это работает</h2><div class="steps">
+<div class="step"><div class="num">1</div><p><b class="t" data-ru="Работник регистрируется" data-kg="Кызматкер катталат">Работник регистрируется</b><br><span class="t" data-ru="И загружает свой банковский QR" data-kg="Жана банк QRын жүктөйт">И загружает свой банковский QR</span></p></div>
+<div class="step"><div class="num">2</div><p><b class="t" data-ru="Получает свою ссылку и QR" data-kg="Өз шилтемесин жана QRын алат">Получает свою ссылку и QR</b><br><span class="t" data-ru="Показывает клиенту или печатает" data-kg="Кардарга көрсөтөт же басып чыгарат">Показывает клиенту или печатает</span></p></div>
+<div class="step"><div class="num">3</div><p><b class="t" data-ru="Клиент сканирует и платит" data-kg="Кардар сканерлеп төлөйт">Клиент сканирует и платит</b><br><span class="t" data-ru="Баланс виден в личном кабинете" data-kg="Баланс жеке кабинетте көрүнөт">Баланс виден в личном кабинете</span></p></div>
 </div></section>
-<section id="reg"><h2>Регистрация работника</h2><div class="card">
+<section id="reg"><h2 class="t" data-ru="Регистрация работника" data-kg="Кызматкерди каттоо">Регистрация работника</h2><div class="card">
 <input id="name" placeholder="Твоё имя">
 <input id="phone" placeholder="Телефон">
+<input id="workplace" placeholder="Где работаешь? Например: кафе, такси">
+<p style="margin-top:10px;color:#4b6b58">Твоё фото (не обязательно):</p>
+<input id="photofile" type="file" accept="image/*">
+<img id="photopreview" class="avatar hidden">
 <p style="margin-top:10px;color:#4b6b58">Фото твоего QR от банка:</p>
 <input id="qrfile" type="file" accept="image/*">
 <img id="preview" class="qr hidden">
-<button onclick="register()">Получить мою ссылку</button>
+<button onclick="register()" class="t" data-ru="Получить мою ссылку" data-kg="Шилтемемди алуу">Получить мою ссылку</button>
 <div id="result"></div>
 </div></section>
-<section><h2>Частые вопросы</h2>
+<section><h2 class="t" data-ru="Частые вопросы" data-kg="Көп берилүүчү суроолор">Частые вопросы</h2>
 <div class="faq"><b>Куда приходят деньги?</b><p>На баланс работника в личном кабинете, выплата на его банковский QR.</p></div>
 <div class="faq"><b>Какая комиссия?</b><p>6% с суммы чаевых. Например, клиент дал 100 сом, работник получает 94.</p></div>
 <div class="faq"><b>Клиенту нужно приложение?</b><p>Нет. Он открывает ссылку и платит через свой банк.</p></div>
 </section>
-<section id="support"><h2>Поддержка</h2><div class="card">
+<section id="support"><h2 class="t" data-ru="Поддержка" data-kg="Колдоо">Поддержка</h2><div class="card">
 <p style="line-height:1.6">Вопросы по регистрации, выплатам и работе сервиса: WhatsApp +996 506 68 38 08. Отвечаем каждый день с 9:00 до 21:00.</p>
 <a class="btn" href="https://wa.me/996506683808?text=Здравствуйте!%20Вопрос%20по%20ALKYSH">Написать в WhatsApp</a>
 </div></section>
-<section id="offer"><h2>Публичная оферта</h2><div class="doc">
-<p>Сервис ALKYSH предоставляет работникам персональную ссылку и QR-код для приёма чаевых от клиентов. Комиссия сервиса составляет 6% от суммы чаевых. Работник обязуется указывать достоверные данные и свой банковский QR. Сервис вправе удалить аккаунт при нарушении правил. Используя сайт, пользователь принимает условия настоящей оферты.</p>
-</div></section>
-<section id="privacy"><h2>Политика конфиденциальности</h2><div class="doc">
-<p>Мы собираем имя, номер телефона и изображение банковского QR работника только для работы сервиса и выплат. Данные не продаются третьим лицам. Для удаления данных напишите в поддержку в WhatsApp +996 506 68 38 08.</p>
-</div></section>
+<section>
+<details id="offer"><summary>Публичная оферта</summary><p style="margin-top:10px">Сервис ALKYSH предоставляет работникам персональную ссылку и QR-код для приёма чаевых от клиентов. Комиссия сервиса составляет 6% от суммы чаевых. Работник обязуется указывать достоверные данные и свой банковский QR. Сервис вправе удалить аккаунт при нарушении правил. Используя сайт, пользователь принимает условия настоящей оферты.</p></details>
+<details id="privacy"><summary>Политика конфиденциальности</summary><p style="margin-top:10px">Мы собираем имя, номер телефона, фото и изображение банковского QR работника только для работы сервиса и выплат. Данные не продаются третьим лицам. Для удаления данных напишите в поддержку в WhatsApp +996 506 68 38 08.</p></details>
+</section>
 </div>
 <div id="login" class="card hidden" style="margin-top:24px">
 <h2>Вход в админ</h2>
@@ -94,20 +102,35 @@ footer a{color:#cdeed9}
 <p id="passerr" style="color:#c0392b;margin-top:10px"></p>
 </div>
 <div id="client" class="card hidden" style="margin-top:24px">
+<img id="cphoto" class="avatar hidden">
 <h2 id="cname">Чаевые</h2>
+<p id="cwork" style="text-align:center;color:#4b6b58;margin-bottom:14px"></p>
 <p style="color:#4b6b58">Выбери сумму:</p>
 <div class="amounts" id="amounts"></div>
 <input id="custom" type="number" placeholder="Своя сумма, сом">
+<input id="comment" placeholder="Комментарий (не обязательно)">
 <button onclick="showQR()">Показать QR для оплаты</button>
 <div id="paybox"></div>
 </div>
 <div id="cabinet" class="card hidden" style="margin-top:24px">
+<img id="myphoto" class="avatar hidden">
 <h2 id="myname">Мой кабинет</h2>
-<p style="text-align:center;color:#4b6b58">Твой баланс к выплате:</p>
+<p id="mywork" style="text-align:center;color:#4b6b58"></p>
+<p style="text-align:center;color:#4b6b58;margin-top:12px">Твой баланс к выплате:</p>
 <div class="big" id="balance">0 сом</div>
+<a class="btn" id="payoutbtn" href="#">Запросить выплату в WhatsApp</a>
+<div id="printcard">
+<div class="logo">ALKYSH</div>
+<h2 id="cardname" style="margin:10px 0 0"></h2>
+<p id="cardwork" style="color:#4b6b58"></p>
+<img id="myqr" class="qr">
+<p><b>Сканируй и оставь алкыш</b></p>
+</div>
+<button class="gray" onclick="window.print()">Печатать карточку</button>
+<button class="gray" id="copylink">Скопировать ссылку для клиентов</button>
 <div id="myhistory"></div>
 <button class="gray" onclick="loadCabinet(myId)">Обновить</button>
-<a class="btn" href="https://wa.me/996506683808?text=Здравствуйте!%20Вопрос%20по%20выплате%20ALKYSH">Поддержка в WhatsApp</a>
+<a class="btn gray" href="https://wa.me/996506683808?text=Здравствуйте!%20Вопрос%20по%20выплате%20ALKYSH">Поддержка в WhatsApp</a>
 </div>
 <div id="admin" class="card hidden" style="margin-top:24px">
 <h2>Админ</h2><div id="stats"></div><div id="workers"></div>
@@ -124,28 +147,47 @@ const db = supabase.createClient(
 "sb_publishable_4qcYNegBKRe-BLG0Vz8Wjw_DYxRxuun"
 );
 const COMMISSION = 6;
-let qrData = "", amount = 100, worker = null, myId = null;
+let qrData = "", photoData = "", amount = 100, worker = null, myId = null, lang = "ru";
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.getElementById("qrfile").onchange = e => {
-  const f = e.target.files[0]; if(!f) return;
+function toggleLang(){
+  lang = lang === "ru" ? "kg" : "ru";
+  document.querySelectorAll(".t").forEach(e=>e.textContent = e.dataset[lang]);
+  document.getElementById("langbtn").textContent = lang === "ru" ? "KG" : "RU";
+}
+function readImg(file, max, cb){
   const img = new Image();
   img.onload = () => {
-    const scale = Math.min(1, 800 / img.width);
+    const scale = Math.min(1, max / img.width);
     const c = document.createElement("canvas");
     c.width = img.width * scale; c.height = img.height * scale;
     c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    qrData = c.toDataURL("image/jpeg",0.75);
-    const p = document.getElementById("preview");
-    p.src = qrData; p.classList.remove("hidden");
+    cb(c.toDataURL("image/jpeg",0.75));
   };
-  img.src = URL.createObjectURL(f);
+  img.src = URL.createObjectURL(file);
+}
+document.getElementById("qrfile").onchange = e => {
+  if(!e.target.files[0]) return;
+  readImg(e.target.files[0], 800, d => {
+    qrData = d;
+    const p = document.getElementById("preview");
+    p.src = d; p.classList.remove("hidden");
+  });
+};
+document.getElementById("photofile").onchange = e => {
+  if(!e.target.files[0]) return;
+  readImg(e.target.files[0], 400, d => {
+    photoData = d;
+    const p = document.getElementById("photopreview");
+    p.src = d; p.classList.remove("hidden");
+  });
 };
 async function register(){
   const name = document.getElementById("name").value.trim();
   const phone = document.getElementById("phone").value.trim();
+  const workplace = document.getElementById("workplace").value.trim();
   if(!name || !qrData){ alert("Напиши имя и загрузи фото QR"); return; }
   const id = Math.random().toString(36).slice(2,10);
-  const {error} = await db.from("workers").insert({id,name,phone,qr_link:qrData});
+  const {error} = await db.from("workers").insert({id,name,phone,workplace,photo:photoData,qr_link:qrData});
   if(error){ alert("Ошибка: " + error.message); return; }
   const link = location.origin + location.pathname + "?w=" + id;
   const my = location.origin + location.pathname + "?me=" + id;
@@ -164,6 +206,11 @@ async function loadClient(id){
   if(error || !data){ document.getElementById("cname").textContent = "Работник не найден"; return; }
   worker = data;
   document.getElementById("cname").textContent = "Алкыш для: " + data.name;
+  document.getElementById("cwork").textContent = data.workplace || "";
+  if(data.photo){
+    const p = document.getElementById("cphoto");
+    p.src = data.photo; p.classList.remove("hidden");
+  }
   const box = document.getElementById("amounts");
   [50,100,200,500].forEach(a=>{
     const b=document.createElement("button");
@@ -185,7 +232,8 @@ function showQR(){
 }
 async function paid(){
   const commission = Math.round(amount * COMMISSION / 100);
-  const {error} = await db.from("tips").insert({worker_id:worker.id,amount:amount,commission:commission});
+  const comment = document.getElementById("comment").value.trim();
+  const {error} = await db.from("tips").insert({worker_id:worker.id,amount:amount,commission:commission,comment:comment});
   if(error){ alert("Ошибка: " + error.message); return; }
   document.getElementById("paybox").innerHTML = "<h2 style='text-align:center;margin-top:20px'>Спасибо!</h2>";
 }
@@ -196,15 +244,31 @@ async function loadCabinet(id){
   const w = await db.from("workers").select("*").eq("id",id).single();
   if(w.error || !w.data){ document.getElementById("myname").textContent = "Не найдено"; return; }
   document.getElementById("myname").textContent = "Кабинет: " + w.data.name;
+  document.getElementById("mywork").textContent = w.data.workplace || "";
+  document.getElementById("cardname").textContent = w.data.name;
+  document.getElementById("cardwork").textContent = w.data.workplace || "";
+  if(w.data.photo){
+    const p = document.getElementById("myphoto");
+    p.src = w.data.photo; p.classList.remove("hidden");
+  }
+  const link = location.origin + location.pathname + "?w=" + id;
+  document.getElementById("myqr").src = "https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=" + encodeURIComponent(link);
+  document.getElementById("copylink").onclick = () => {
+    navigator.clipboard.writeText(link); alert("Скопировано");
+  };
   const t = await db.from("tips").select("*").eq("worker_id",id).order("created_at",{ascending:false});
   const rows = t.data || [];
   const balance = rows.reduce((s,x)=>s + (x.amount - x.commission), 0);
   document.getElementById("balance").textContent = balance + " сом";
-  document.getElementById("myhistory").innerHTML = rows.map(x =>
-    x.amount > 0
-    ? "<div class='row'>Чаевые " + x.amount + " сом, тебе " + (x.amount - x.commission) + " сом</div>"
-    : "<div class='row'>Выплата " + (-x.amount) + " сом</div>"
-  ).join("") || "<p style='text-align:center;margin-top:12px'>Пока пусто</p>";
+  document.getElementById("payoutbtn").href =
+    "https://wa.me/996506683808?text=" + encodeURIComponent("Здравствуйте! Я " + w.data.name + ", прошу выплату ALKYSH: " + balance + " сом");
+  document.getElementById("myhistory").innerHTML = rows.map(x => {
+    const d = new Date(x.created_at).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    return x.amount > 0
+    ? "<div class='row'>" + d + "<br>Чаевые " + x.amount + " сом, тебе " + (x.amount - x.commission) + " сом" +
+      (x.comment ? "<br><i>«" + esc(x.comment) + "»</i>" : "") + "</div>"
+    : "<div class='row'>" + d + "<br>Выплата " + (-x.amount) + " сом</div>";
+  }).join("") || "<p style='text-align:center;margin-top:12px'>Пока пусто</p>";
 }
 let taps=0, tapTimer=null;
 document.getElementById("logo").onclick=()=>{
@@ -239,7 +303,10 @@ async function loadAdmin(){
   document.getElementById("workers").innerHTML = w.data.map(x=>{
     const balance = t.data.filter(y=>y.worker_id===x.id).reduce((s,y)=>s+(y.amount-y.commission),0);
     const link = location.origin + location.pathname + "?w=" + x.id;
-    return "<div class='row'><b>"+esc(x.name)+"</b>, должен ему: <b>"+balance+" сом</b><br>" +
+    return "<div class='row'>" +
+      (x.photo ? "<img class='avatar' src='"+x.photo+"'>" : "") +
+      "<b>"+esc(x.name)+"</b>" + (x.workplace ? ", " + esc(x.workplace) : "") +
+      ", должен ему: <b>"+balance+" сом</b><br>" +
       "<span class='small'>"+esc(x.phone)+"<br>"+link+"</span>" +
       "<img class='qr' src='"+x.qr_link+"'>" +
       "<button onclick=\"payOut('"+x.id+"',"+balance+")\">Выплачено, обнулить баланс</button>" +
