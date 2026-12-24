@@ -340,5 +340,37 @@ const params = new URLSearchParams(location.search);
 if(params.get("w")) loadClient(params.get("w"));
 if(params.get("me")) loadCabinet(params.get("me"));
 </script>
-</body>
+<section id="reg" style="background:#06281c;padding:40px 20px">
+<div style="max-width:420px;margin:auto;background:#0b3d2a;border:1px solid #c9a227;border-radius:20px;padding:24px;color:#fff">
+<h2 style="text-align:center">Регистрация работника</h2>
+<input id="rName" placeholder="Имя" style="width:100%;padding:14px;margin:8px 0;border-radius:12px;border:0;box-sizing:border-box">
+<input id="rPhone" placeholder="Телефон" style="width:100%;padding:14px;margin:8px 0;border-radius:12px;border:0;box-sizing:border-box">
+<select id="rBank" style="width:100%;padding:14px;margin:8px 0;border-radius:12px;border:0;box-sizing:border-box">
+<option>MBank</option><option>O!Dengi</option><option>Optima Bank</option><option>Demir Bank</option><option>Другой банк</option>
+</select>
+<button onclick="makeQR()" style="width:100%;padding:16px;border:0;border-radius:14px;background:#c9a227;color:#06281c;font-weight:800;font-size:17px">Получить мой QR-код</button>
+<div id="qrBox" style="display:none;text-align:center;margin-top:20px">
+<p id="qrName" style="color:#e8c766;font-weight:700"></p>
+<img id="qrImg" style="background:#fff;padding:10px;border-radius:16px;width:220px">
+<p>Покажи этот QR людям для чаевых</p>
+</div>
+<hr style="border-color:#c9a227;margin:24px 0">
+<h3 style="text-align:center">Мой баланс</h3>
+<p>Чаевые: <b>0 сом</b></p>
+<p>Комиссия 6%: <b>0 сом</b></p>
+<p>К выводу: <b style="color:#e8c766">0 сом</b></p>
+<button onclick="alert('Вывод денег заработает в программе')" style="width:100%;padding:16px;border:0;border-radius:14px;background:#fff;color:#06281c;font-weight:800">Вывести деньги</button>
+</div>
+</section>
+<script>
+document.querySelectorAll('a').forEach(a=>{if(a.textContent.includes('Зарегистрироваться'))a.href='#reg'});
+function makeQR(){
+if(!rName.value||!rPhone.value){alert('Введи имя и телефон');return}
+let link='https://alkyshkg.github.io/?worker='+encodeURIComponent(rName.value)+'&phone='+encodeURIComponent(rPhone.value)+'&bank='+encodeURIComponent(rBank.value);
+qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(link);
+qrName.textContent=rName.value+' • '+rBank.value;
+qrBox.style.display='block';
+localStorage.setItem('worker',JSON.stringify({name:rName.value,phone:rPhone.value,bank:rBank.value}));
+}
+</script></body>
 </html>
