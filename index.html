@@ -372,5 +372,18 @@ qrName.textContent=rName.value+' • '+rBank.value;
 qrBox.style.display='block';
 localStorage.setItem('worker',JSON.stringify({name:rName.value,phone:rPhone.value,bank:rBank.value}));
 }
+</script><section id="balance" style="background:#06281c;padding:30px 20px">
+<div style="max-width:420px;margin:auto;background:#0b3d2a;border:1px solid #c9a227;border-radius:20px;padding:24px;color:#fff">
+<h2 style="text-align:center">Мой баланс</h2>
+<p style="display:flex;justify-content:space-between"><span>Чаевые</span><b>0 сом</b></p>
+<p style="display:flex;justify-content:space-between"><span>Комиссия 6%</span><b>0 сом</b></p>
+<hr style="border-color:#c9a227">
+<p style="display:flex;justify-content:space-between;font-size:20px"><span>К выводу</span><b style="color:#e8c766">0 сом</b></p>
+<button onclick="alert('Вывод денег заработает после подключения Freedom Pay')" style="width:100%;padding:16px;border:0;border-radius:14px;background:#c9a227;color:#06281c;font-weight:800;font-size:17px">Вывести деньги</button>
+</div>
+</section>
+<script>
+let old=document.getElementById('reg'); if(old) old.style.display='none';
+document.querySelector('footer').before(document.getElementById('balance'));
 </script></body>
 </html>
