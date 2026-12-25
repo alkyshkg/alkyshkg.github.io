@@ -38,7 +38,7 @@ input[type=file]{background:rgba(2,21,14,.75);color:#e8c766}
 .amounts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .amount{padding:18px;border-radius:15px;border:1px solid #e8c766;background:rgba(2,21,14,.75);color:#fff;font-size:20px;font-weight:900}
 .amount.active{background:#c9a227;color:#041f16}
-#tipPage{display:none}
+#tipPage{display:none;padding-bottom:120px}
 footer{padding:35px 18px 110px;text-align:center;color:#b9d2c2;border-top:1px solid #2f6b4f;background:rgba(2,21,14,.65)}
 footer b{color:#e8c766;font-size:24px}
 footer a{color:#e8c766;text-decoration:none;margin:0 8px}
@@ -72,12 +72,12 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 </div>
 </section>
 
-<div class="hero">
+<div class="hero main-content">
 <h1>Чаевые по QR-коду</h1>
 <p>Клиент сканирует QR и платит чаевые работнику за 10 секунд</p>
 </div>
 
-<section id="how">
+<section id="how" class="main-content">
 <h2>Как это работает</h2>
 <div class="steps">
 <div class="step"><b>1.</b> Работник регистрируется и получает свой QR</div>
@@ -86,7 +86,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 </div>
 </section>
 
-<section id="register">
+<section id="register" class="main-content">
 <div class="card">
 <h2>Регистрация работника</h2>
 <label>Имя</label>
@@ -116,7 +116,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 </div>
 </section>
 
-<section>
+<section class="main-content">
 <div class="card">
 <h2>Мой баланс</h2>
 <div class="row"><span>Чаевые</span><b>0 сом</b></div>
@@ -127,7 +127,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 </div>
 </section>
 
-<section id="support">
+<section id="support" class="main-content">
 <div class="card">
 <h2>Поддержка</h2>
 <p class="small">Если что-то не работает, напишите нам в WhatsApp. Мы поможем с регистрацией, QR-кодом и выводом денег.</p>
@@ -136,7 +136,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 </div>
 </section>
 
-<section id="oferta">
+<section id="oferta" class="main-content">
 <div class="card">
 <h2>Оферта</h2>
 <p class="small"><b>1. Общие положения.</b> ALKYSH.KG является сервисом для получения чаевых работниками по QR-коду. Регистрируясь на сайте, работник принимает условия настоящей оферты.</p>
@@ -161,6 +161,8 @@ var params=new URLSearchParams(location.search);
 if(params.get('worker')){
 document.getElementById('tipPage').style.display='block';
 document.getElementById('tipName').textContent=params.get('name')||'работника';
+var main=document.querySelectorAll('.main-content');
+for(var i=0;i<main.length;i++)main[i].style.display='none';
 }
 function setAmount(sum,btn){
 document.getElementById('tipAmount').value=sum;
