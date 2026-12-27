@@ -12,7 +12,7 @@ header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-
 .logo{font-size:26px;font-weight:900;letter-spacing:2px;color:#e8c766}
 nav{display:flex;align-items:center;gap:14px}
 nav a{color:#e8c766;text-decoration:none;font-size:15px;font-weight:700}
-.kg{background:#c9a227;color:#041f16!important;padding:8px 14px;border-radius:30px}
+.kg{background:#c9a227;color:#041f16!important;padding:8px 14px;border-radius:30px;cursor:pointer}
 .hero{padding:42px 20px 30px;text-align:center}
 .hero-logo{font-family:Georgia,serif;font-size:38px;letter-spacing:11px;color:#e8c766;margin-top:6px}
 .hero-sub{letter-spacing:4px;font-size:11px;color:#d6c58a;margin:10px 0 30px}
@@ -32,8 +32,15 @@ input[type=file]{background:rgba(2,21,14,.75);color:#e8c766}
 .float-wa{position:fixed;right:16px;bottom:86px;z-index:20;background:#25d366;color:#fff;text-decoration:none;font-weight:900;padding:14px 20px;border-radius:40px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
 #photoPreview{width:110px;height:110px;object-fit:cover;border-radius:50%;display:none;margin:14px auto;border:3px solid #c9a227}
 #result{display:none;text-align:center;margin-top:20px;padding-bottom:70px}
-#qr{width:220px;background:#fff;padding:10px;border-radius:16px}
-#workerLink{display:block;word-break:break-all;color:#e8c766;font-size:17px;margin:12px 0}
+#workerLink{display:block;word-break:break-all;color:#e8c766;font-size:15px;margin:12px 0}
+.print-card{width:260px;margin:16px auto;padding:20px 16px;border:2px solid #e8c766;border-radius:20px;background:linear-gradient(160deg,#0e4a32,#02150e);text-align:center}
+.print-card .pc-logo{font-family:Georgia,serif;font-size:26px;letter-spacing:6px;color:#e8c766}
+.print-card .pc-sub{letter-spacing:3px;font-size:9px;color:#d6c58a;margin:6px 0 14px}
+.print-card .pc-title{font-family:Georgia,serif;font-size:20px;margin:0 0 12px}
+.print-card .pc-title span{color:#e8c766}
+#qr{width:170px;background:#fff;padding:8px;border-radius:12px}
+.print-card .pc-name{font-family:Georgia,serif;font-size:24px;color:#e8c766;margin:12px 0 4px}
+.print-card .pc-text{color:#d6e8dc;font-size:14px;margin:0}
 .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2f6b4f;font-size:17px}
 .total{font-size:22px;font-weight:900;color:#e8c766}
 .small{color:#d6e8dc;line-height:1.6;font-size:15px}
@@ -63,28 +70,34 @@ input[type=file]{background:rgba(2,21,14,.75);color:#e8c766}
 footer{padding:35px 18px 110px;text-align:center;color:#b9d2c2;border-top:1px solid #2f6b4f;background:rgba(2,21,14,.65)}
 footer b{color:#e8c766;font-size:24px}
 footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
+@media print{
+body{background:#fff}
+body *{visibility:hidden}
+.print-card,.print-card *{visibility:visible}
+.print-card{position:absolute;top:20px;left:50%;transform:translateX(-50%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
 <header id="siteHeader">
 <div class="logo">ALKYSH</div>
 <nav>
-<a href="#how">Как работает</a>
-<a href="#register">Регистрация</a>
-<a class="kg" href="#register">KG</a>
+<a href="#how" id="navHow">Как работает</a>
+<a href="#register" id="navReg">Регистрация</a>
+<a class="kg" id="langBtn" onclick="toggleLang()">KG</a>
 </nav>
 </header>
 <section id="tipPage">
 <div class="tip-wrap">
 <div class="tip-logo-a">A</div>
 <div class="tip-logo">ALKYSH</div>
-<div class="tip-sub">ЧАЕВЫЕ РАБОТНИКАМ</div>
+<div class="tip-sub" id="tipSub">ЧАЕВЫЕ РАБОТНИКАМ</div>
 <div class="tip-card">
 <div class="tip-ava"><span id="tipAva">А</span><div class="tip-heart">♥</div></div>
-<div class="tip-title">Чаевые для <span id="tipName">работника</span></div>
+<div class="tip-title"><span id="tipFor">Чаевые для</span> <span id="tipName">работника</span></div>
 <div class="tip-place" id="tipPlace">Работник</div>
 </div>
-<div class="choose">Выберите сумму</div>
+<div class="choose" id="chooseText">Выберите сумму</div>
 <div class="amounts">
 <button class="amount" type="button" onclick="setAmount(50,this)">50 <b>сом</b></button>
 <button class="amount" type="button" onclick="setAmount(100,this)">100 <b>сом</b></button>
@@ -92,72 +105,77 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 <button class="amount" type="button" onclick="setAmount(500,this)">500 <b>сом</b></button>
 </div>
 <input class="tip-custom" id="tipAmount" type="number" placeholder="Своя сумма, сом">
-<button class="pay-btn" type="button" onclick="payTip()">♥ Оплатить чаевые</button>
-<p class="safe">Безопасная оплата • Комиссия сервиса 6%</p>
-<div class="thanks">ALKYSH<p>Спасибо за вашу благодарность</p></div>
+<button class="pay-btn" id="payBtn" type="button" onclick="payTip()">♥ Оплатить чаевые</button>
+<p class="safe" id="safeText">Безопасная оплата • Комиссия сервиса 6%</p>
+<div class="thanks">ALKYSH<p id="thanksText">Спасибо за вашу благодарность</p></div>
 </div>
 </section>
 <div class="hero main-content">
 <div class="hero-logo">ALKYSH</div>
-<div class="hero-sub">ЧАЕВЫЕ РАБОТНИКАМ</div>
-<h1>Чаевые по <span>QR-коду</span></h1>
-<p>Клиент сканирует QR и платит чаевые работнику за 10 секунд</p>
+<div class="hero-sub" id="heroSub">ЧАЕВЫЕ РАБОТНИКАМ</div>
+<h1 id="heroTitle">Чаевые по <span>QR-коду</span></h1>
+<p id="heroText">Клиент сканирует QR и платит чаевые работнику за 10 секунд</p>
 </div>
 <section id="how" class="main-content">
-<h2>Как это работает</h2>
+<h2 id="howTitle">Как это работает</h2>
 <div class="steps">
-<div class="step"><b>1.</b> Работник регистрируется и получает свой QR</div>
-<div class="step"><b>2.</b> Клиент сканирует QR и платит чаевые</div>
-<div class="step"><b>3.</b> Деньги приходят на баланс, работник выводит на банк</div>
+<div class="step" id="step1"><b>1.</b> Работник регистрируется и получает свой QR</div>
+<div class="step" id="step2"><b>2.</b> Клиент сканирует QR и платит чаевые</div>
+<div class="step" id="step3"><b>3.</b> Деньги приходят на баланс, работник выводит на банк</div>
 </div>
 </section>
 <section id="register" class="main-content">
 <div class="card">
-<h2>Регистрация работника</h2>
-<label>Имя</label>
+<h2 id="regTitle">Регистрация работника</h2>
+<label id="labelName">Имя</label>
 <input id="workerName" placeholder="Например, Айбек">
-<label>Телефон</label>
+<label id="labelPhone">Телефон</label>
 <input id="workerPhone" placeholder="+996 ...">
-<label>Где работаете</label>
-<input id="workerPlace" placeholder="Кафе, официант">
-<label>Фото работника</label>
+<label id="labelPlace">Где работаете</label>
+<input id="workerPlace" placeholder="">
+<label id="labelPhoto">Фото работника</label>
 <input id="workerPhoto" type="file" accept="image/*">
 <img id="photoPreview" alt="Фото работника">
-<label>Банк для вывода</label>
+<label id="labelBank">Банк для вывода</label>
 <select id="workerBank">
 <option>MBank</option><option>Optima Bank</option><option>Demir Bank</option>
 <option>Bakai Bank</option><option>Kompanion Bank</option><option>Айыл Банк</option>
 </select>
-<label>Фото QR вашего банка</label>
-<input id="bankQrPhoto" type="file" accept="image/*">
 <br><br>
-<button class="btn" type="button" onclick="makeQr()">Получить мой QR-код</button>
+<button class="btn" id="getQrBtn" type="button" onclick="makeQr()">Получить мой QR-код</button>
 <div id="result">
-<p>Ваша ссылка, нажмите на неё:</p>
-<a id="workerLink" href="#" target="_blank"></a>
+<div class="print-card" id="printCard">
+<div class="pc-logo">ALKYSH</div>
+<div class="pc-sub" id="pcSub">ЧАЕВЫЕ РАБОТНИКАМ</div>
+<p class="pc-title" id="pcTitle">Чаевые по <span>QR-коду</span></p>
 <img id="qr" alt="QR-код">
-<p>Сохраните этот QR и покажите клиенту</p>
+<div class="pc-name" id="cardName">Айбек</div>
+<p class="pc-text" id="pcText">Сканируй и оставь чаевые ♥</p>
+</div>
+<button class="btn" id="printBtn" type="button" onclick="window.print()">Распечатать карточку</button>
+<p id="linkText">Ваша ссылка, нажмите на неё:</p>
+<a id="workerLink" href="#" target="_blank"></a>
 </div>
 </div>
 </section>
 <section class="main-content">
 <div class="card">
-<h2>Мой баланс</h2>
-<div class="row"><span>Чаевые</span><b>0 сом</b></div>
-<div class="row"><span>Комиссия 6%</span><b>0 сом</b></div>
-<div class="row total"><span>К выводу</span><b>0 сом</b></div>
+<h2 id="balanceTitle">Мой баланс</h2>
+<div class="row"><span id="balTips">Чаевые</span><b>0 сом</b></div>
+<div class="row"><span id="balFee">Комиссия 6%</span><b>0 сом</b></div>
+<div class="row total"><span id="balOut">К выводу</span><b>0 сом</b></div>
 <br>
-<button class="btn" type="button" onclick="alert('Вывод заработает после подключения Freedom Pay')">Вывести деньги</button>
+<button class="btn" id="withdrawBtn" type="button" onclick="alert('Вывод заработает после подключения Freedom Pay')">Вывести деньги</button>
 </div>
 </section>
 <section id="support" class="main-content">
 <div class="card">
-<h2>Поддержка</h2>
-<p class="small">Если что-то не работает, напишите нам в WhatsApp. Мы поможем с регистрацией, QR-кодом и выводом денег.</p>
+<h2 id="supportTitle">Поддержка</h2>
+<p class="small" id="supportText">Если что-то не работает, напишите нам в WhatsApp. Мы поможем с регистрацией, QR-кодом и выводом денег.</p>
 <p class="small">WhatsApp: <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a></p>
 <p class="small">Почта: <a href="mailto:dadajonaxmatjonov18@gmail.com">dadajonaxmatjonov18@gmail.com</a></p>
 <br>
-<a class="btn whatsapp" href="https://wa.me/996506683808?text=Здравствуйте!%20Нужна%20помощь%20по%20ALKYSH.KG" target="_blank">Написать в WhatsApp</a>
+<a class="btn whatsapp" id="waBtn" href="https://wa.me/996506683808?text=Здравствуйте!%20Нужна%20помощь%20по%20ALKYSH.KG" target="_blank">Написать в WhatsApp</a>
 </div>
 </section>
 <section id="oferta" class="main-content">
@@ -181,7 +199,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 <section id="privacy" class="main-content">
 <div class="card">
 <h2>Политика конфиденциальности</h2>
-<p class="small"><b>1. Какие данные мы собираем.</b> Имя работника, телефон, место работы, фото работника, выбранный банк и фото QR банка, которые работник сам указывает при регистрации.</p>
+<p class="small"><b>1. Какие данные мы собираем.</b> Имя работника, телефон, место работы, фото работника и выбранный банк, которые работник сам указывает при регистрации.</p>
 <p class="small"><b>2. Зачем нужны данные.</b> Чтобы создать личную ссылку и QR-код работника, принимать чаевые в его пользу и выводить деньги на его банк.</p>
 <p class="small"><b>3. Что видит клиент.</b> Клиент по QR-коду видит имя работника и сумму чаевых, которую сам выбирает.</p>
 <p class="small"><b>4. Безопасность.</b> Мы не просим пароли, коды из SMS и PIN-коды. Не сообщайте их никому, даже если пишут от имени ALKYSH.KG.</p>
@@ -190,13 +208,28 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 </section>
 <footer class="main-content">
 <b>ALKYSH.KG</b>
-<p><a href="#support">Поддержка</a><a href="#oferta">Оферта</a><a href="#refund">Возврат</a><a href="#privacy">Конфиденциальность</a></p>
+<p><a href="#support" id="footSupport">Поддержка</a><a href="#oferta">Оферта</a><a href="#refund" id="footRefund">Возврат</a><a href="#privacy" id="footPrivacy">Конфиденциальность</a></p>
 <p>WhatsApp: <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a></p>
 <p><a href="mailto:dadajonaxmatjonov18@gmail.com">dadajonaxmatjonov18@gmail.com</a></p>
-<p>Чаевые легко и быстро</p>
+<p id="footText">Чаевые легко и быстро</p>
 </footer>
 <a class="float-wa main-content" href="https://wa.me/996506683808?text=Здравствуйте!%20Нужна%20помощь%20по%20ALKYSH.KG" target="_blank">WhatsApp</a>
 <script>
+var lang='ru';
+var texts={
+ru:{navHow:'Как работает',navReg:'Регистрация',heroSub:'ЧАЕВЫЕ РАБОТНИКАМ',heroTitle:'Чаевые по <span>QR-коду</span>',heroText:'Клиент сканирует QR и платит чаевые работнику за 10 секунд',howTitle:'Как это работает',step1:'<b>1.</b> Работник регистрируется и получает свой QR',step2:'<b>2.</b> Клиент сканирует QR и платит чаевые',step3:'<b>3.</b> Деньги приходят на баланс, работник выводит на банк',regTitle:'Регистрация работника',labelName:'Имя',labelPhone:'Телефон',labelPlace:'Где работаете',labelPhoto:'Фото работника',labelBank:'Банк для вывода',getQrBtn:'Получить мой QR-код',pcSub:'ЧАЕВЫЕ РАБОТНИКАМ',pcTitle:'Чаевые по <span>QR-коду</span>',pcText:'Сканируй и оставь чаевые ♥',printBtn:'Распечатать карточку',linkText:'Ваша ссылка, нажмите на неё:',balanceTitle:'Мой баланс',balTips:'Чаевые',balFee:'Комиссия 6%',balOut:'К выводу',withdrawBtn:'Вывести деньги',supportTitle:'Поддержка',supportText:'Если что-то не работает, напишите нам в WhatsApp. Мы поможем с регистрацией, QR-кодом и выводом денег.',waBtn:'Написать в WhatsApp',footSupport:'Поддержка',footRefund:'Возврат',footPrivacy:'Конфиденциальность',footText:'Чаевые легко и быстро',tipSub:'ЧАЕВЫЕ РАБОТНИКАМ',tipFor:'Чаевые для',chooseText:'Выберите сумму',payBtn:'♥ Оплатить чаевые',safeText:'Безопасная оплата • Комиссия сервиса 6%',thanksText:'Спасибо за вашу благодарность'},
+kg:{navHow:'Кантип иштейт',navReg:'Каттоо',heroSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',heroTitle:'<span>QR-код</span> аркылуу чай пул',heroText:'Кардар QRды сканерлеп, кызматкерге 10 секундда чай пул төлөйт',howTitle:'Бул кантип иштейт',step1:'<b>1.</b> Кызматкер катталып, өзүнүн QR кодун алат',step2:'<b>2.</b> Кардар QRды сканерлеп, чай пул төлөйт',step3:'<b>3.</b> Акча баланска келет, кызматкер банкына чыгарат',regTitle:'Кызматкерди каттоо',labelName:'Аты',labelPhone:'Телефон',labelPlace:'Кайда иштейсиз',labelPhoto:'Кызматкердин сүрөтү',labelBank:'Чыгаруу үчүн банк',getQrBtn:'Менин QR кодду алуу',pcSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',pcTitle:'<span>QR-код</span> аркылуу чай пул',pcText:'Сканерлеп, чай пул калтыр ♥',printBtn:'Карточканы басып чыгаруу',linkText:'Сиздин шилтемеңиз, басыңыз:',balanceTitle:'Менин балансым',balTips:'Чай пул',balFee:'Комиссия 6%',balOut:'Чыгарууга',withdrawBtn:'Акчаны чыгаруу',supportTitle:'Колдоо',supportText:'Бир нерсе иштебей калса, WhatsAppка жазыңыз. Каттоо, QR-код жана акча чыгаруу боюнча жардам беребиз.',waBtn:'WhatsAppка жазуу',footSupport:'Колдоо',footRefund:'Кайтаруу',footPrivacy:'Купуялык',footText:'Чай пул оңой жана тез',tipSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',tipFor:'Чай пул:',chooseText:'Сумманы тандаңыз',payBtn:'♥ Чай пул төлөө',safeText:'Коопсуз төлөм • Сервис комиссиясы 6%',thanksText:'Ыраазычылыгыңыз үчүн рахмат'}
+};
+function toggleLang(){
+lang=(lang=='ru'?'kg':'ru');
+document.getElementById('langBtn').textContent=(lang=='ru'?'KG':'RU');
+for(var id in texts[lang]){
+var el=document.getElementById(id);
+if(el)el.innerHTML=texts[lang][id];
+}
+document.getElementById('workerName').placeholder=(lang=='ru'?'Например, Айбек':'Мисалы, Айбек');
+document.getElementById('tipAmount').placeholder=(lang=='ru'?'Своя сумма, сом':'Өз суммаңыз, сом');
+}
 var params=new URLSearchParams(location.search);
 if(params.get('worker')){
 document.getElementById('tipPage').style.display='block';
@@ -216,8 +249,8 @@ btn.classList.add('active');
 }
 function payTip(){
 var sum=document.getElementById('tipAmount').value;
-if(!sum||sum<=0){alert('Выберите сумму чаевых');return;}
-alert('Сумма '+sum+' сом. Оплата заработает после подключения Freedom Pay');
+if(!sum||sum<=0){alert(lang=='ru'?'Выберите сумму чаевых':'Чай пулдун суммасын тандаңыз');return;}
+alert(sum+' сом. '+(lang=='ru'?'Оплата заработает после подключения Freedom Pay':'Төлөм Freedom Pay кошулгандан кийин иштейт'));
 }
 document.getElementById('workerPhoto').addEventListener('change',function(e){
 var file=e.target.files[0];if(!file)return;
@@ -228,12 +261,13 @@ function makeQr(){
 var name=document.getElementById('workerName').value.trim();
 var phone=document.getElementById('workerPhone').value.trim();
 var place=document.getElementById('workerPlace').value.trim();
-if(!name||!phone){alert('Заполните имя и телефон');return;}
+if(!name||!phone){alert(lang=='ru'?'Заполните имя и телефон':'Атыңызды жана телефонду толтуруңуз');return;}
 var id=phone.replace(/\D/g,'');
 var url=location.origin+location.pathname+'?worker='+id+'&name='+encodeURIComponent(name)+'&place='+encodeURIComponent(place);
 var link=document.getElementById('workerLink');
 link.textContent=url;
 link.href=url;
+document.getElementById('cardName').textContent=name;
 document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url);
 var result=document.getElementById('result');
 result.style.display='block';
