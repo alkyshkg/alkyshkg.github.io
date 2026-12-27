@@ -27,12 +27,11 @@ h2{text-align:center;margin-top:0}
 label{display:block;margin:16px 0 7px;color:#e8c766;font-weight:700}
 input,select{width:100%;padding:15px;border-radius:13px;border:1px solid #2f6b4f;background:#fff;color:#111;font-size:16px}
 input[type=file]{background:rgba(2,21,14,.75);color:#e8c766}
-.btn{display:block;width:100%;padding:17px;border:0;border-radius:15px;background:linear-gradient(180deg,#f0d47a,#c9a227);color:#041f16;font-size:18px;font-weight:900;text-align:center;text-decoration:none}
+.btn{display:block;width:100%;padding:17px;border:0;border-radius:15px;background:linear-gradient(180deg,#f0d47a,#c9a227);color:#041f16;font-size:18px;font-weight:900;text-align:center;text-decoration:none;margin-top:12px}
 .whatsapp{background:#25d366;color:#fff}
 .float-wa{position:fixed;right:16px;bottom:86px;z-index:20;background:#25d366;color:#fff;text-decoration:none;font-weight:900;padding:14px 20px;border-radius:40px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
 #photoPreview{width:110px;height:110px;object-fit:cover;border-radius:50%;display:none;margin:14px auto;border:3px solid #c9a227}
 #result{display:none;text-align:center;margin-top:20px;padding-bottom:70px}
-#workerLink{display:block;word-break:break-all;color:#e8c766;font-size:15px;margin:12px 0}
 .print-card{width:260px;margin:16px auto;padding:20px 16px;border:2px solid #e8c766;border-radius:20px;background:linear-gradient(160deg,#0e4a32,#02150e);text-align:center}
 .print-card .pc-logo{font-family:Georgia,serif;font-size:26px;letter-spacing:6px;color:#e8c766}
 .print-card .pc-sub{letter-spacing:3px;font-size:9px;color:#d6c58a;margin:6px 0 14px}
@@ -153,8 +152,6 @@ body *{visibility:hidden}
 <p class="pc-text" id="pcText">Сканируй и оставь чаевые ♥</p>
 </div>
 <button class="btn" id="printBtn" type="button" onclick="window.print()">Распечатать карточку</button>
-<p id="linkText">Ваша ссылка, нажмите на неё:</p>
-<a id="workerLink" href="#" target="_blank"></a>
 </div>
 </div>
 </section>
@@ -217,8 +214,8 @@ body *{visibility:hidden}
 <script>
 var lang='ru';
 var texts={
-ru:{navHow:'Как работает',navReg:'Регистрация',heroSub:'ЧАЕВЫЕ РАБОТНИКАМ',heroTitle:'Чаевые по <span>QR-коду</span>',heroText:'Клиент сканирует QR и платит чаевые работнику за 10 секунд',howTitle:'Как это работает',step1:'<b>1.</b> Работник регистрируется и получает свой QR',step2:'<b>2.</b> Клиент сканирует QR и платит чаевые',step3:'<b>3.</b> Деньги приходят на баланс, работник выводит на банк',regTitle:'Регистрация работника',labelName:'Имя',labelPhone:'Телефон',labelPlace:'Где работаете',labelPhoto:'Фото работника',labelBank:'Банк для вывода',getQrBtn:'Получить мой QR-код',pcSub:'ЧАЕВЫЕ РАБОТНИКАМ',pcTitle:'Чаевые по <span>QR-коду</span>',pcText:'Сканируй и оставь чаевые ♥',printBtn:'Распечатать карточку',linkText:'Ваша ссылка, нажмите на неё:',balanceTitle:'Мой баланс',balTips:'Чаевые',balFee:'Комиссия 6%',balOut:'К выводу',withdrawBtn:'Вывести деньги',supportTitle:'Поддержка',supportText:'Если что-то не работает, напишите нам в WhatsApp. Мы поможем с регистрацией, QR-кодом и выводом денег.',waBtn:'Написать в WhatsApp',footSupport:'Поддержка',footRefund:'Возврат',footPrivacy:'Конфиденциальность',footText:'Чаевые легко и быстро',tipSub:'ЧАЕВЫЕ РАБОТНИКАМ',tipFor:'Чаевые для',chooseText:'Выберите сумму',payBtn:'♥ Оплатить чаевые',safeText:'Безопасная оплата • Комиссия сервиса 6%',thanksText:'Спасибо за вашу благодарность'},
-kg:{navHow:'Кантип иштейт',navReg:'Каттоо',heroSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',heroTitle:'<span>QR-код</span> аркылуу чай пул',heroText:'Кардар QRды сканерлеп, кызматкерге 10 секундда чай пул төлөйт',howTitle:'Бул кантип иштейт',step1:'<b>1.</b> Кызматкер катталып, өзүнүн QR кодун алат',step2:'<b>2.</b> Кардар QRды сканерлеп, чай пул төлөйт',step3:'<b>3.</b> Акча баланска келет, кызматкер банкына чыгарат',regTitle:'Кызматкерди каттоо',labelName:'Аты',labelPhone:'Телефон',labelPlace:'Кайда иштейсиз',labelPhoto:'Кызматкердин сүрөтү',labelBank:'Чыгаруу үчүн банк',getQrBtn:'Менин QR кодду алуу',pcSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',pcTitle:'<span>QR-код</span> аркылуу чай пул',pcText:'Сканерлеп, чай пул калтыр ♥',printBtn:'Карточканы басып чыгаруу',linkText:'Сиздин шилтемеңиз, басыңыз:',balanceTitle:'Менин балансым',balTips:'Чай пул',balFee:'Комиссия 6%',balOut:'Чыгарууга',withdrawBtn:'Акчаны чыгаруу',supportTitle:'Колдоо',supportText:'Бир нерсе иштебей калса, WhatsAppка жазыңыз. Каттоо, QR-код жана акча чыгаруу боюнча жардам беребиз.',waBtn:'WhatsAppка жазуу',footSupport:'Колдоо',footRefund:'Кайтаруу',footPrivacy:'Купуялык',footText:'Чай пул оңой жана тез',tipSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',tipFor:'Чай пул:',chooseText:'Сумманы тандаңыз',payBtn:'♥ Чай пул төлөө',safeText:'Коопсуз төлөм • Сервис комиссиясы 6%',thanksText:'Ыраазычылыгыңыз үчүн рахмат'}
+ru:{navHow:'Как работает',navReg:'Регистрация',heroSub:'ЧАЕВЫЕ РАБОТНИКАМ',heroTitle:'Чаевые по <span>QR-коду</span>',heroText:'Клиент сканирует QR и платит чаевые работнику за 10 секунд',howTitle:'Как это работает',step1:'<b>1.</b> Работник регистрируется и получает свой QR',step2:'<b>2.</b> Клиент сканирует QR и платит чаевые',step3:'<b>3.</b> Деньги приходят на баланс, работник выводит на банк',regTitle:'Регистрация работника',labelName:'Имя',labelPhone:'Телефон',labelPlace:'Где работаете',labelPhoto:'Фото работника',labelBank:'Банк для вывода',getQrBtn:'Получить мой QR-код',pcSub:'ЧАЕВЫЕ РАБОТНИКАМ',pcTitle:'Чаевые по <span>QR-коду</span>',pcText:'Сканируй и оставь чаевые ♥',printBtn:'Распечатать карточку',balanceTitle:'Мой баланс',balTips:'Чаевые',balFee:'Комиссия 6%',balOut:'К выводу',withdrawBtn:'Вывести деньги',supportTitle:'Поддержка',supportText:'Если что-то не работает, напишите нам в WhatsApp. Мы поможем с регистрацией, QR-кодом и выводом денег.',waBtn:'Написать в WhatsApp',footSupport:'Поддержка',footRefund:'Возврат',footPrivacy:'Конфиденциальность',footText:'Чаевые легко и быстро',tipSub:'ЧАЕВЫЕ РАБОТНИКАМ',tipFor:'Чаевые для',chooseText:'Выберите сумму',payBtn:'♥ Оплатить чаевые',safeText:'Безопасная оплата • Комиссия сервиса 6%',thanksText:'Спасибо за вашу благодарность'},
+kg:{navHow:'Кантип иштейт',navReg:'Каттоо',heroSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',heroTitle:'<span>QR-код</span> аркылуу чай пул',heroText:'Кардар QRды сканерлеп, кызматкерге 10 секундда чай пул төлөйт',howTitle:'Бул кантип иштейт',step1:'<b>1.</b> Кызматкер катталып, өзүнүн QR кодун алат',step2:'<b>2.</b> Кардар QRды сканерлеп, чай пул төлөйт',step3:'<b>3.</b> Акча баланска келет, кызматкер банкына чыгарат',regTitle:'Кызматкерди каттоо',labelName:'Аты',labelPhone:'Телефон',labelPlace:'Кайда иштейсиз',labelPhoto:'Кызматкердин сүрөтү',labelBank:'Чыгаруу үчүн банк',getQrBtn:'Менин QR кодду алуу',pcSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',pcTitle:'<span>QR-код</span> аркылуу чай пул',pcText:'Сканерлеп, чай пул калтыр ♥',printBtn:'Карточканы басып чыгаруу',balanceTitle:'Менин балансым',balTips:'Чай пул',balFee:'Комиссия 6%',balOut:'Чыгарууга',withdrawBtn:'Акчаны чыгаруу',supportTitle:'Колдоо',supportText:'Бир нерсе иштебей калса, WhatsAppка жазыңыз. Каттоо, QR-код жана акча чыгаруу боюнча жардам беребиз.',waBtn:'WhatsAppка жазуу',footSupport:'Колдоо',footRefund:'Кайтаруу',footPrivacy:'Купуялык',footText:'Чай пул оңой жана тез',tipSub:'КЫЗМАТКЕРЛЕРГЕ ЧАЙ ПУЛ',tipFor:'Чай пул:',chooseText:'Сумманы тандаңыз',payBtn:'♥ Чай пул төлөө',safeText:'Коопсуз төлөм • Сервис комиссиясы 6%',thanksText:'Ыраазычылыгыңыз үчүн рахмат'}
 };
 function toggleLang(){
 lang=(lang=='ru'?'kg':'ru');
@@ -264,9 +261,6 @@ var place=document.getElementById('workerPlace').value.trim();
 if(!name||!phone){alert(lang=='ru'?'Заполните имя и телефон':'Атыңызды жана телефонду толтуруңуз');return;}
 var id=phone.replace(/\D/g,'');
 var url=location.origin+location.pathname+'?worker='+id+'&name='+encodeURIComponent(name)+'&place='+encodeURIComponent(place);
-var link=document.getElementById('workerLink');
-link.textContent=url;
-link.href=url;
 document.getElementById('cardName').textContent=name;
 document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url);
 var result=document.getElementById('result');
