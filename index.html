@@ -13,9 +13,16 @@ header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-
 nav{display:flex;align-items:center;gap:14px}
 nav a{color:#e8c766;text-decoration:none;font-size:15px;font-weight:700}
 .kg{background:#c9a227;color:#041f16!important;padding:8px 14px;border-radius:30px}
-.hero{padding:55px 20px;text-align:center}
-.hero h1{font-size:46px;line-height:1.05;margin:10px 0}
-.hero p{color:#d6e8dc;font-size:20px}
+.hero{padding:42px 20px 30px;text-align:center}
+.hero-logo{font-family:Georgia,serif;font-size:38px;letter-spacing:11px;color:#e8c766;margin-top:6px}
+.hero-sub{letter-spacing:4px;font-size:11px;color:#d6c58a;margin:10px 0 30px}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:42px;line-height:1.12;margin:10px 0}
+.hero h1 span{color:#e8c766}
+.hero p{color:#d6e8dc;font-size:19px;line-height:1.55;max-width:430px;margin:16px auto}
+.hero-btns{max-width:430px;margin:26px auto 0}
+.hero-btn{display:block;padding:19px;border-radius:16px;background:linear-gradient(180deg,#f6dd8f,#c9a227);color:#041f16;font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 10px 28px rgba(201,162,39,.35)}
+.hero-btn2{display:block;margin-top:14px;padding:17px;border-radius:16px;border:1px solid rgba(232,199,102,.85);color:#e8c766;font-size:18px;font-weight:700;text-decoration:none;background:rgba(2,21,14,.55)}
+.hero-safe{color:#b9d2c2;font-size:14px;margin-top:18px}
 section{padding:35px 18px;scroll-margin-top:80px}
 .card,.steps{max-width:430px;margin:auto}
 .card{background:linear-gradient(160deg,#0e4a32,#06281c);border:1px solid rgba(232,199,102,.65);border-radius:22px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -98,8 +105,15 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 </section>
 
 <div class="hero main-content">
-<h1>Чаевые по QR-коду</h1>
-<p>Клиент сканирует QR и платит чаевые работнику за 10 секунд</p>
+<div class="hero-logo">ALKYSH</div>
+<div class="hero-sub">ЧАЕВЫЕ РАБОТНИКАМ</div>
+<h1>Чаевые по <span>QR-коду</span></h1>
+<p>Клиент сканирует QR и платит чаевые работнику за 10 секунд, даже если нет наличных</p>
+<div class="hero-btns">
+<a class="hero-btn" href="#register">♥ Получить мой QR</a>
+<a class="hero-btn2" href="#how">Как это работает</a>
+</div>
+<p class="hero-safe">Для официантов, барберов, курьеров и других работников</p>
 </div>
 
 <section id="how" class="main-content">
