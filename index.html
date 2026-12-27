@@ -35,10 +35,28 @@ input[type=file]{background:rgba(2,21,14,.75);color:#e8c766}
 .total{font-size:22px;font-weight:900;color:#e8c766}
 .small{color:#d6e8dc;line-height:1.6;font-size:15px}
 .small a{color:#e8c766;text-decoration:none;word-break:break-all}
-.amounts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.amount{padding:18px;border-radius:15px;border:1px solid #e8c766;background:rgba(2,21,14,.75);color:#fff;font-size:20px;font-weight:900}
-.amount.active{background:#c9a227;color:#041f16}
-#tipPage{display:none;padding-bottom:120px}
+#tipPage{display:none;padding:28px 18px 60px}
+.tip-wrap{max-width:430px;margin:auto;text-align:center}
+.tip-logo-a{font-family:Georgia,serif;font-size:64px;line-height:1;color:#e8c766}
+.tip-logo{font-family:Georgia,serif;font-size:34px;letter-spacing:10px;color:#e8c766;margin-top:6px}
+.tip-sub{letter-spacing:4px;font-size:11px;color:#d6c58a;margin:8px 0 26px}
+.tip-card{border:1px solid rgba(232,199,102,.8);border-radius:24px;padding:28px 20px;background:linear-gradient(160deg,rgba(14,74,50,.9),rgba(2,21,14,.9));box-shadow:0 0 28px rgba(201,162,39,.25)}
+.tip-ava{width:128px;height:128px;margin:auto;border-radius:50%;border:3px solid #e8c766;background:radial-gradient(circle at top,#1d6b47,#041f16);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:58px;color:#e8c766;position:relative}
+.tip-heart{position:absolute;right:-4px;bottom:2px;width:38px;height:38px;border-radius:50%;background:#06281c;border:2px solid #e8c766;font-size:18px;display:flex;align-items:center;justify-content:center}
+.tip-title{font-family:Georgia,serif;font-size:34px;font-weight:400;margin:22px 0 16px}
+.tip-title span{color:#e8c766}
+.tip-place{display:inline-block;border:1px solid rgba(232,199,102,.8);border-radius:14px;padding:10px 18px;color:#f3e5bb;font-size:17px}
+.choose{font-size:19px;color:#e9f2ec;margin:28px 0 16px}
+.amounts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.amount{padding:20px 8px;border-radius:16px;border:1px solid rgba(232,199,102,.85);background:linear-gradient(160deg,#0e4a32,#041f16);color:#fff;font-family:Georgia,serif;font-size:27px}
+.amount b{color:#e8c766;font-size:20px;font-weight:400}
+.amount.active{background:linear-gradient(160deg,#1d6b47,#0e4a32);box-shadow:0 0 18px rgba(232,199,102,.65);border-color:#f0d47a}
+.tip-custom{margin-top:16px;background:rgba(2,21,14,.8)!important;color:#fff!important;border:1px solid rgba(232,199,102,.8)!important;border-radius:16px!important;padding:18px!important;font-size:18px!important}
+.tip-custom::placeholder{color:#b9d2c2}
+.pay-btn{margin-top:18px;width:100%;padding:20px;border:0;border-radius:16px;background:linear-gradient(180deg,#f6dd8f,#c9a227);color:#041f16;font-size:23px;font-weight:900;box-shadow:0 10px 28px rgba(201,162,39,.35)}
+.safe{color:#d6e8dc;font-size:14px;margin-top:18px}
+.thanks{font-family:Georgia,serif;color:#e8c766;letter-spacing:5px;margin-top:34px}
+.thanks p{letter-spacing:0;color:#d6e8dc;font-family:Arial,sans-serif}
 footer{padding:35px 18px 110px;text-align:center;color:#b9d2c2;border-top:1px solid #2f6b4f;background:rgba(2,21,14,.65)}
 footer b{color:#e8c766;font-size:24px}
 footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
@@ -46,7 +64,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
 <div class="logo">ALKYSH</div>
 <nav>
 <a href="#how">Как работает</a>
@@ -56,20 +74,26 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 </header>
 
 <section id="tipPage">
-<div class="card">
-<h2>Чаевые для <span id="tipName">работника</span></h2>
-<p class="small" style="text-align:center">Выберите сумму чаевых</p>
-<div class="amounts">
-<button class="amount" type="button" onclick="setAmount(50,this)">50 сом</button>
-<button class="amount" type="button" onclick="setAmount(100,this)">100 сом</button>
-<button class="amount" type="button" onclick="setAmount(200,this)">200 сом</button>
-<button class="amount" type="button" onclick="setAmount(500,this)">500 сом</button>
+<div class="tip-wrap">
+<div class="tip-logo-a">A</div>
+<div class="tip-logo">ALKYSH</div>
+<div class="tip-sub">ЧАЕВЫЕ РАБОТНИКАМ</div>
+<div class="tip-card">
+<div class="tip-ava"><span id="tipAva">А</span><div class="tip-heart">♥</div></div>
+<div class="tip-title">Чаевые для <span id="tipName">работника</span></div>
+<div class="tip-place" id="tipPlace">Работник</div>
 </div>
-<label>Своя сумма</label>
-<input id="tipAmount" type="number" placeholder="Например, 150">
-<br><br>
-<button class="btn" type="button" onclick="payTip()">Оплатить чаевые</button>
-<p class="small" style="text-align:center">Чаевые добровольные. Комиссия сервиса 6%.</p>
+<div class="choose">Выберите сумму</div>
+<div class="amounts">
+<button class="amount" type="button" onclick="setAmount(50,this)">50 <b>сом</b></button>
+<button class="amount" type="button" onclick="setAmount(100,this)">100 <b>сом</b></button>
+<button class="amount" type="button" onclick="setAmount(200,this)">200 <b>сом</b></button>
+<button class="amount" type="button" onclick="setAmount(500,this)">500 <b>сом</b></button>
+</div>
+<input class="tip-custom" id="tipAmount" type="number" placeholder="Своя сумма, сом">
+<button class="pay-btn" type="button" onclick="payTip()">♥ Оплатить чаевые</button>
+<p class="safe">Безопасная оплата • Комиссия сервиса 6%</p>
+<div class="thanks">ALKYSH<p>Спасибо за вашу благодарность</p></div>
 </div>
 </section>
 
@@ -95,7 +119,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 <label>Телефон</label>
 <input id="workerPhone" placeholder="+996 ...">
 <label>Где работаете</label>
-<input id="workerPlace" placeholder="Кафе, ресторан, салон">
+<input id="workerPlace" placeholder="Кафе, официант">
 <label>Фото работника</label>
 <input id="workerPhoto" type="file" accept="image/*">
 <img id="photoPreview" alt="Фото работника">
@@ -170,7 +194,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 </div>
 </section>
 
-<footer>
+<footer class="main-content">
 <b>ALKYSH.KG</b>
 <p><a href="#support">Поддержка</a><a href="#oferta">Оферта</a><a href="#refund">Возврат</a><a href="#privacy">Конфиденциальность</a></p>
 <p>WhatsApp: <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a></p>
@@ -178,13 +202,17 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 <p>Чаевые легко и быстро</p>
 </footer>
 
-<a class="float-wa" href="https://wa.me/996506683808?text=Здравствуйте!%20Нужна%20помощь%20по%20ALKYSH.KG" target="_blank">WhatsApp</a>
+<a class="float-wa main-content" href="https://wa.me/996506683808?text=Здравствуйте!%20Нужна%20помощь%20по%20ALKYSH.KG" target="_blank">WhatsApp</a>
 
 <script>
 var params=new URLSearchParams(location.search);
 if(params.get('worker')){
 document.getElementById('tipPage').style.display='block';
-document.getElementById('tipName').textContent=params.get('name')||'работника';
+document.getElementById('siteHeader').style.display='none';
+var tipName=params.get('name')||'работника';
+document.getElementById('tipName').textContent=tipName;
+document.getElementById('tipAva').textContent=tipName.charAt(0).toUpperCase();
+document.getElementById('tipPlace').textContent=params.get('place')||'Работник';
 var main=document.querySelectorAll('.main-content');
 for(var i=0;i<main.length;i++)main[i].style.display='none';
 }
@@ -207,9 +235,10 @@ img.src=URL.createObjectURL(file);img.style.display='block';
 function makeQr(){
 var name=document.getElementById('workerName').value.trim();
 var phone=document.getElementById('workerPhone').value.trim();
+var place=document.getElementById('workerPlace').value.trim();
 if(!name||!phone){alert('Заполните имя и телефон');return;}
 var id=phone.replace(/\D/g,'');
-var url=location.origin+location.pathname+'?worker='+id+'&name='+encodeURIComponent(name);
+var url=location.origin+location.pathname+'?worker='+id+'&name='+encodeURIComponent(name)+'&place='+encodeURIComponent(place);
 var link=document.getElementById('workerLink');
 link.textContent=url;
 link.href=url;
