@@ -212,6 +212,8 @@ body *{visibility:hidden}
 </footer>
 <a class="float-wa main-content" href="https://wa.me/996506683808?text=Здравствуйте!%20Нужна%20помощь%20по%20ALKYSH.KG" target="_blank">WhatsApp</a>
 <script>
+var SUPABASE_URL='https://dxgdrmssemvmmiidbhlm.supabase.co';
+var SUPABASE_KEY='sb_publishable_4qcYNegBKRe-BLG0Vz8Wjw_DYxRxuun';
 var lang='ru';
 var texts={
 ru:{navHow:'Как работает',navReg:'Регистрация',heroSub:'ЧАЕВЫЕ РАБОТНИКАМ',heroTitle:'Чаевые по <span>QR-коду</span>',heroText:'Клиент сканирует QR и платит чаевые работнику за 10 секунд',howTitle:'Как это работает',step1:'<b>1.</b> Работник регистрируется и получает свой QR',step2:'<b>2.</b> Клиент сканирует QR и платит чаевые',step3:'<b>3.</b> Деньги приходят на баланс, работник выводит на банк',regTitle:'Регистрация работника',labelName:'Имя',labelPhone:'Телефон',labelPlace:'Где работаете',labelPhoto:'Фото работника',labelBank:'Банк для вывода',getQrBtn:'Получить мой QR-код',pcSub:'ЧАЕВЫЕ РАБОТНИКАМ',pcTitle:'Чаевые по <span>QR-коду</span>',pcText:'Сканируй и оставь чаевые ♥',printBtn:'Распечатать карточку',balanceTitle:'Мой баланс',balTips:'Чаевые',balFee:'Комиссия 6%',balOut:'К выводу',withdrawBtn:'Вывести деньги',supportTitle:'Поддержка',supportText:'Если что-то не работает, напишите нам в WhatsApp. Мы поможем с регистрацией, QR-кодом и выводом денег.',waBtn:'Написать в WhatsApp',footSupport:'Поддержка',footRefund:'Возврат',footPrivacy:'Конфиденциальность',footText:'Чаевые легко и быстро',tipSub:'ЧАЕВЫЕ РАБОТНИКАМ',tipFor:'Чаевые для',chooseText:'Выберите сумму',payBtn:'♥ Оплатить чаевые',safeText:'Безопасная оплата • Комиссия сервиса 6%',thanksText:'Спасибо за вашу благодарность'},
@@ -254,12 +256,35 @@ var file=e.target.files[0];if(!file)return;
 var img=document.getElementById('photoPreview');
 img.src=URL.createObjectURL(file);img.style.display='block';
 });
-function makeQr(){
+async function makeQr(){
 var name=document.getElementById('workerName').value.trim();
 var phone=document.getElementById('workerPhone').value.trim();
 var place=document.getElementById('workerPlace').value.trim();
+var bank=document.getElementById('workerBank').value;
 if(!name||!phone){alert(lang=='ru'?'Заполните имя и телефон':'Атыңызды жана телефонду толтуруңуз');return;}
 var id=phone.replace(/\D/g,'');
+var btn=document.getElementById('getQrBtn');
+btn.disabled=true;
+try{
+var res=await fetch(SUPABASE_URL+'/rest/v1/workers',{
+method:'POST',
+headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+body:JSON.stringify({id:id,name:name,phone:phone,place:place,bank:bank})
+});
+if(res.status==409){
+alert(lang=='ru'?'Этот телефон уже зарегистрирован. Вот ваш QR-код':'Бул телефон катталган. Мына сиздин QR кодуңуз');
+}else if(!res.ok){
+var err=await res.text();
+alert('Ошибка базы: '+err);
+btn.disabled=false;
+return;
+}
+}catch(e){
+alert('Нет связи с базой. Проверьте интернет');
+btn.disabled=false;
+return;
+}
+btn.disabled=false;
 var url=location.origin+location.pathname+'?worker='+id+'&name='+encodeURIComponent(name)+'&place='+encodeURIComponent(place);
 document.getElementById('cardName').textContent=name;
 document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(url);
