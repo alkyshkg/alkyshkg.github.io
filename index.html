@@ -34,14 +34,14 @@ input[type=file]{background:rgba(2,21,14,.75);color:#e8c766}
 .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2f6b4f;font-size:17px}
 .total{font-size:22px;font-weight:900;color:#e8c766}
 .small{color:#d6e8dc;line-height:1.6;font-size:15px}
-.small a{color:#e8c766;text-decoration:none}
+.small a{color:#e8c766;text-decoration:none;word-break:break-all}
 .amounts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .amount{padding:18px;border-radius:15px;border:1px solid #e8c766;background:rgba(2,21,14,.75);color:#fff;font-size:20px;font-weight:900}
 .amount.active{background:#c9a227;color:#041f16}
 #tipPage{display:none;padding-bottom:120px}
 footer{padding:35px 18px 110px;text-align:center;color:#b9d2c2;border-top:1px solid #2f6b4f;background:rgba(2,21,14,.65)}
 footer b{color:#e8c766;font-size:24px}
-footer a{color:#e8c766;text-decoration:none;margin:0 8px}
+footer a{color:#e8c766;text-decoration:none;margin:0 8px;line-height:2}
 </style>
 </head>
 <body>
@@ -69,6 +69,7 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 <input id="tipAmount" type="number" placeholder="Например, 150">
 <br><br>
 <button class="btn" type="button" onclick="payTip()">Оплатить чаевые</button>
+<p class="small" style="text-align:center">Чаевые добровольные. Комиссия сервиса 6%.</p>
 </div>
 </section>
 
@@ -131,6 +132,8 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 <div class="card">
 <h2>Поддержка</h2>
 <p class="small">Если что-то не работает, напишите нам в WhatsApp. Мы поможем с регистрацией, QR-кодом и выводом денег.</p>
+<p class="small">WhatsApp: <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a></p>
+<p class="small">Почта: <a href="mailto:dadajonaxmatjonov18@gmail.com">dadajonaxmatjonov18@gmail.com</a></p>
 <br>
 <a class="btn whatsapp" href="https://wa.me/996506683808?text=Здравствуйте!%20Нужна%20помощь%20по%20ALKYSH.KG" target="_blank">Написать в WhatsApp</a>
 </div>
@@ -144,13 +147,34 @@ footer a{color:#e8c766;text-decoration:none;margin:0 8px}
 <p class="small"><b>3. Комиссия.</b> Комиссия сервиса ALKYSH.KG составляет 6% от суммы чаевых. Остальная сумма принадлежит работнику.</p>
 <p class="small"><b>4. Вывод денег.</b> Работник выводит деньги со своего баланса на указанный им банк. Работник сам отвечает за правильность телефона и банковских реквизитов.</p>
 <p class="small"><b>5. Ответственность.</b> Сервис не отвечает за ошибки, если работник указал неверный номер телефона или неверные данные банка.</p>
-<p class="small"><b>6. Поддержка.</b> По всем вопросам работник может написать в поддержку ALKYSH.KG в WhatsApp: <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a>.</p>
+<p class="small"><b>6. Поддержка.</b> По всем вопросам работник может написать в поддержку ALKYSH.KG в WhatsApp: <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a>, почта: <a href="mailto:dadajonaxmatjonov18@gmail.com">dadajonaxmatjonov18@gmail.com</a>.</p>
+</div>
+</section>
+
+<section id="refund" class="main-content">
+<div class="card">
+<h2>Возврат чаевых</h2>
+<p class="small">Чаевые являются добровольными. Если клиент отправил чаевые по ошибке, он может написать в поддержку в WhatsApp <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a> в течение 24 часов и приложить чек оплаты.</p>
+<p class="small">Мы проверим оплату и поможем решить вопрос. Возврат возможен, если деньги ещё не выведены работником, или с согласия работника, по правилам платёжной системы и банка.</p>
+</div>
+</section>
+
+<section id="privacy" class="main-content">
+<div class="card">
+<h2>Политика конфиденциальности</h2>
+<p class="small"><b>1. Какие данные мы собираем.</b> Имя работника, телефон, место работы, фото работника, выбранный банк и фото QR банка, которые работник сам указывает при регистрации.</p>
+<p class="small"><b>2. Зачем нужны данные.</b> Чтобы создать личную ссылку и QR-код работника, принимать чаевые в его пользу и выводить деньги на его банк.</p>
+<p class="small"><b>3. Что видит клиент.</b> Клиент по QR-коду видит имя работника и сумму чаевых, которую сам выбирает.</p>
+<p class="small"><b>4. Безопасность.</b> Мы не просим пароли, коды из SMS и PIN-коды. Не сообщайте их никому, даже если пишут от имени ALKYSH.KG.</p>
+<p class="small"><b>5. Вопросы по данным.</b> Напишите в WhatsApp <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a> или на почту <a href="mailto:dadajonaxmatjonov18@gmail.com">dadajonaxmatjonov18@gmail.com</a>.</p>
 </div>
 </section>
 
 <footer>
 <b>ALKYSH.KG</b>
-<p><a href="#support">Поддержка</a><a href="#oferta">Оферта</a></p>
+<p><a href="#support">Поддержка</a><a href="#oferta">Оферта</a><a href="#refund">Возврат</a><a href="#privacy">Конфиденциальность</a></p>
+<p>WhatsApp: <a href="https://wa.me/996506683808" target="_blank">+996 506 683 808</a></p>
+<p><a href="mailto:dadajonaxmatjonov18@gmail.com">dadajonaxmatjonov18@gmail.com</a></p>
 <p>Чаевые легко и быстро</p>
 </footer>
 
